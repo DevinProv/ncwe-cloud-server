@@ -1,0 +1,18 @@
+{
+  "name": "ncwe-cloud-server",
+  "version": "0.1.0",
+  "description": "Self-hosted collaboration + cloud-save server for NCWE Studio (protocol of NCWE-CE src/NCWE.Collab)",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "dependencies": {
+    "ws": "8.23.3"
+  }
+}

@@ -1,0 +1,1717 @@
+{
+ "source": "NCWE-CE src/NCWE.Collab",
+ "records": {
+  "AccountInfo": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "displayName",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "CloudUsage": [
+   {
+    "name": "usedBytes",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "quotaBytes",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "projects",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxProjects",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "sharedProjects",
+    "type": "int",
+    "nullable": false,
+    "optional": true
+   },
+   {
+    "name": "maxSharedProjects",
+    "type": "int",
+    "nullable": false,
+    "optional": true
+   }
+  ],
+  "AccountLimits": [
+   {
+    "name": "quotaBytes",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxProjects",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "versionsKept",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxSharedProjects",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxCollaborators",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxOpenSessions",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "MeResponse": [
+   {
+    "name": "account",
+    "type": "AccountInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "platformRole",
+    "type": "string",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "cloud",
+    "type": "CloudUsage",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "openSessions",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxOpenSessions",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "plan",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "limits",
+    "type": "AccountLimits",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "AccountLimitsOverride": [
+   {
+    "name": "quotaBytes",
+    "type": "long",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "maxProjects",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "versionsKept",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "maxSharedProjects",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "maxCollaborators",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "maxOpenSessions",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "SetAccountLimitsRequest": [
+   {
+    "name": "plan",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "limits",
+    "type": "AccountLimitsOverride",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "ApiError": [
+   {
+    "name": "code",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ApiErrorResponse": [
+   {
+    "name": "error",
+    "type": "ApiError",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "CreateSessionRequest": [
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "password",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxParticipants",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "defaultRole",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "projectId",
+    "type": "Guid",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "projectVersion",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "UpdateSessionRequest": [
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "password",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "maxParticipants",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "defaultRole",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "locked",
+    "type": "bool",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "JoinSessionRequest": [
+   {
+    "name": "password",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "KickRequest": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "ban",
+    "type": "bool",
+    "nullable": false,
+    "optional": true
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "RoleRequest": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "TransferRequest": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SessionInfo": [
+   {
+    "name": "id",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "owner",
+    "type": "AccountInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "createdAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "locked",
+    "type": "bool",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxParticipants",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "defaultRole",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "online",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "members",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "seq",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "snapshot",
+    "type": "SnapshotInfo",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "yourRole",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "livePath",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "projectId",
+    "type": "Guid",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "SessionPreview": [
+   {
+    "name": "id",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "ownerName",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "online",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "maxParticipants",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "locked",
+    "type": "bool",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SessionListResponse": [
+   {
+    "name": "sessions",
+    "type": "IReadOnlyList<SessionInfo>",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "CreateSessionResponse": [
+   {
+    "name": "session",
+    "type": "SessionInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "JoinSessionResponse": [
+   {
+    "name": "session",
+    "type": "SessionInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "MemberInfo": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "displayName",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "online",
+    "type": "bool",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "joinedAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "lastSeenAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "MemberListResponse": [
+   {
+    "name": "members",
+    "type": "IReadOnlyList<MemberInfo>",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "BanInfo": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "displayName",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "bannedBy",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "createdAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "BanListResponse": [
+   {
+    "name": "bans",
+    "type": "IReadOnlyList<BanInfo>",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SnapshotInfo": [
+   {
+    "name": "id",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "seq",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "size",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "sha256",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "contentType",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "createdAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "createdBy",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "BeginSnapshotRequest": [
+   {
+    "name": "size",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "sha256",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "seq",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "contentType",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "UploadInstructions": [
+   {
+    "name": "method",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "url",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "headers",
+    "type": "IReadOnlyDictionary<string, string>",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "expiresAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "DownloadInstructions": [
+   {
+    "name": "url",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "expiresAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "size",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "sha256",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "BeginSnapshotResponse": [
+   {
+    "name": "snapshotId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "upload",
+    "type": "UploadInstructions",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SnapshotResponse": [
+   {
+    "name": "snapshot",
+    "type": "SnapshotInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SnapshotDownloadResponse": [
+   {
+    "name": "snapshot",
+    "type": "SnapshotInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "download",
+    "type": "DownloadInstructions",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SaveSnapshotRequest": [
+   {
+    "name": "projectId",
+    "type": "Guid",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "note",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "CloudProjectInfo": [
+   {
+    "name": "id",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "createdAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "updatedAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "latestVersion",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "versions",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "bytes",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "owner",
+    "type": "AccountInfo",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "yourRole",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "shared",
+    "type": "bool",
+    "nullable": false,
+    "optional": true
+   },
+   {
+    "name": "members",
+    "type": "int",
+    "nullable": false,
+    "optional": true
+   },
+   {
+    "name": "live",
+    "type": "ProjectLiveInfo",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "ProjectLiveInfo": [
+   {
+    "name": "code",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "startedBy",
+    "type": "AccountInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "startedAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "online",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "CloudVersionInfo": [
+   {
+    "name": "version",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "size",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "sha256",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "contentType",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "note",
+    "type": "string",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "authorId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "createdAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "status",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "authorName",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "CreateProjectRequest": [
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "UpdateProjectRequest": [
+   {
+    "name": "name",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "BeginVersionRequest": [
+   {
+    "name": "size",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "sha256",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "note",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "contentType",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "baseVersion",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "BeginVersionResponse": [
+   {
+    "name": "version",
+    "type": "CloudVersionInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "upload",
+    "type": "UploadInstructions",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ProjectResponse": [
+   {
+    "name": "project",
+    "type": "CloudProjectInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ProjectDetailsResponse": [
+   {
+    "name": "project",
+    "type": "CloudProjectInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "versions",
+    "type": "IReadOnlyList<CloudVersionInfo>",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "invite",
+    "type": "ProjectInviteInfo",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "ProjectInviteInfo": [
+   {
+    "name": "code",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "expiresAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "CreateInviteRequest": [
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": true,
+    "optional": true
+   },
+   {
+    "name": "expiresInHours",
+    "type": "int",
+    "nullable": true,
+    "optional": true
+   }
+  ],
+  "InviteResponse": [
+   {
+    "name": "invite",
+    "type": "ProjectInviteInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "JoinSharedRequest": [
+   {
+    "name": "code",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ProjectMemberInfo": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "displayName",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "addedAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ProjectMembersResponse": [
+   {
+    "name": "members",
+    "type": "IReadOnlyList<ProjectMemberInfo>",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ProjectRoleRequest": [
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ProjectLiveResponse": [
+   {
+    "name": "session",
+    "type": "SessionInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "started",
+    "type": "bool",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ProjectListResponse": [
+   {
+    "name": "projects",
+    "type": "IReadOnlyList<CloudProjectInfo>",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "usage",
+    "type": "CloudUsage",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "VersionResponse": [
+   {
+    "name": "version",
+    "type": "CloudVersionInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "VersionDownloadResponse": [
+   {
+    "name": "version",
+    "type": "CloudVersionInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "download",
+    "type": "DownloadInstructions",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "HealthResponse": [
+   {
+    "name": "status",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "version",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "protocol",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "storage",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "time",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SendOp": [
+   {
+    "name": "clientOpId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "ops",
+    "type": "JsonElement",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "UpdatePresence": [
+   {
+    "name": "data",
+    "type": "JsonElement",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "AcquireLocks": [
+   {
+    "name": "requestId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "ids",
+    "type": "string[]",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ReleaseLocks": [
+   {
+    "name": "ids",
+    "type": "string[]",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SendChat": [
+   {
+    "name": "text",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "Ping": [
+   {
+    "name": "t",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "RequestResync": [
+   {
+    "name": "since",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ParticipantInfo": [
+   {
+    "name": "participantId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "displayName",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "connectedAt",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "client",
+    "type": "string",
+    "nullable": true,
+    "optional": false
+   }
+  ],
+  "PresenceState": [
+   {
+    "name": "participantId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "data",
+    "type": "JsonElement",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "LockInfo": [
+   {
+    "name": "id",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "participantId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "Welcome": [
+   {
+    "name": "protocol",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "session",
+    "type": "SessionInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "you",
+    "type": "ParticipantInfo",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "participants",
+    "type": "IReadOnlyList<ParticipantInfo>",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "seq",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "base",
+    "type": "SnapshotInfo",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "replayFrom",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "presence",
+    "type": "IReadOnlyList<PresenceState>",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "locks",
+    "type": "IReadOnlyList<LockInfo>",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ParticipantJoined": [
+   {
+    "name": "participant",
+    "type": "ParticipantInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ParticipantLeft": [
+   {
+    "name": "participantId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "OpApplied": [
+   {
+    "name": "seq",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "participantId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "clientOpId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "ops",
+    "type": "JsonElement",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "at",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "OpRejected": [
+   {
+    "name": "clientOpId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "PresenceChanged": [
+   {
+    "name": "participantId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "data",
+    "type": "JsonElement",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "LocksChanged": [
+   {
+    "name": "acquired",
+    "type": "IReadOnlyList<LockInfo>",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "released",
+    "type": "IReadOnlyList<string>",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "LockResult": [
+   {
+    "name": "requestId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "granted",
+    "type": "IReadOnlyList<string>",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "denied",
+    "type": "IReadOnlyList<LockInfo>",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ChatPosted": [
+   {
+    "name": "participantId",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "displayName",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "at",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "RoleChanged": [
+   {
+    "name": "accountId",
+    "type": "Guid",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "role",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SessionUpdated": [
+   {
+    "name": "session",
+    "type": "SessionInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SnapshotAvailable": [
+   {
+    "name": "snapshot",
+    "type": "SnapshotInfo",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SnapshotRequested": [
+   {
+    "name": "seq",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "opsSinceSnapshot",
+    "type": "int",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "required",
+    "type": "bool",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ResyncRequired": [
+   {
+    "name": "base",
+    "type": "SnapshotInfo",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "replayFrom",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "ReplayDone": [
+   {
+    "name": "seq",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "Kicked": [
+   {
+    "name": "reason",
+    "type": "string",
+    "nullable": true,
+    "optional": false
+   },
+   {
+    "name": "banned",
+    "type": "bool",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "SessionClosed": [
+   {
+    "name": "reason",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "LiveError": [
+   {
+    "name": "code",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "nullable": false,
+    "optional": false
+   }
+  ],
+  "Pong": [
+   {
+    "name": "t",
+    "type": "long",
+    "nullable": false,
+    "optional": false
+   },
+   {
+    "name": "serverTime",
+    "type": "DateTimeOffset",
+    "nullable": false,
+    "optional": false
+   }
+  ]
+ },
+ "discriminators": {
+  "client": {
+   "op": "SendOp",
+   "presence": "UpdatePresence",
+   "lock": "AcquireLocks",
+   "unlock": "ReleaseLocks",
+   "chat": "SendChat",
+   "ping": "Ping",
+   "resync": "RequestResync"
+  },
+  "server": {
+   "welcome": "Welcome",
+   "joined": "ParticipantJoined",
+   "left": "ParticipantLeft",
+   "op": "OpApplied",
+   "op_rejected": "OpRejected",
+   "presence": "PresenceChanged",
+   "locks": "LocksChanged",
+   "lock_result": "LockResult",
+   "chat": "ChatPosted",
+   "role_changed": "RoleChanged",
+   "session_updated": "SessionUpdated",
+   "snapshot": "SnapshotAvailable",
+   "snapshot_requested": "SnapshotRequested",
+   "resync_required": "ResyncRequired",
+   "replay_done": "ReplayDone",
+   "kicked": "Kicked",
+   "session_closed": "SessionClosed",
+   "error": "LiveError",
+   "pong": "Pong"
+  }
+ }
+}

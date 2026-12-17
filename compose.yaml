@@ -1,0 +1,18 @@
+services:
+  cloud:
+    build: .
+    environment:
+      NCWE_COLLAB_BIND: 0.0.0.0
+      NCWE_COLLAB_PORT: "8231"
+    ports:
+      - "127.0.0.1:8231:8231"
+    volumes:
+      - cloud-data:/data
+      - type: bind
+        source: ./config.json
+        target: /app/config.json
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  cloud-data: {}
